@@ -18,6 +18,7 @@ export type AuthChoiceGroupId =
   | "zai"
   | "xiaomi"
   | "opencode-zen"
+  | "chutes"
   | "minimax"
   | "synthetic"
   | "venice"
@@ -77,6 +78,12 @@ const AUTH_CHOICE_GROUP_DEFS: {
     label: "Qwen",
     hint: "OAuth",
     choices: ["qwen-portal"],
+  },
+  {
+    value: "chutes",
+    label: "Chutes",
+    hint: "API key (open-source models)",
+    choices: ["chutes-api-key"],
   },
   {
     value: "zai",
@@ -139,7 +146,7 @@ export function buildAuthChoiceOptions(params: {
     value: "openai-codex",
     label: "OpenAI Codex (ChatGPT OAuth)",
   });
-  options.push({ value: "chutes", label: "Chutes (OAuth)" });
+  options.push({ value: "chutes-api-key", label: "Chutes API key" });
   options.push({ value: "openai-api-key", label: "OpenAI API key" });
   options.push({ value: "openrouter-api-key", label: "OpenRouter API key" });
   options.push({
