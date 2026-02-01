@@ -1,5 +1,4 @@
 import type { Command } from "commander";
-import { messageCommand } from "../../../commands/message.js";
 import { danger, setVerbose } from "../../../globals.js";
 import { CHANNEL_TARGET_DESCRIPTION } from "../../../infra/outbound/channel-target.js";
 import { defaultRuntime } from "../../../runtime.js";
@@ -34,10 +33,12 @@ export function createMessageCliHelpers(
   const runMessageAction = async (action: string, opts: Record<string, unknown>) => {
     setVerbose(Boolean(opts.verbose));
     ensurePluginRegistryLoaded();
+    const { createDefaultDeps } = await import("../../deps.js");
     const deps = createDefaultDeps();
     await runCommandWithRuntime(
       defaultRuntime,
       async () => {
+        const { messageCommand } = await import("../../../commands/message.js");
         await messageCommand(
           {
             ...(() => {
